@@ -46,6 +46,11 @@ button:hover{filter:brightness(1.15)}
 .flow{display:grid;gap:8px}
 .flow .t{min-height:0;text-align:center;padding:14px}
 @media (max-width:640px){.r3{grid-template-columns:1fr}}
+input[type=range]{accent-color:#fff;width:100%}
+.cmp{margin:12px 0 0}.cmp span{display:block;font-size:.9rem;margin-top:6px}.cmp i{display:block;height:22px;background:#fff;width:0}.cmp i:first-of-type{opacity:.55}
+@media (prefers-reduced-motion:no-preference){.cmp i{transition:width 1.2s}}
+.lad div{padding:8px 12px;margin-top:4px;color:#fff;background:var(--gy);font-size:.9rem;white-space:nowrap}.lad .hi{background:var(--pu);font-weight:600}
+.flow .t{cursor:pointer}.flow .t.sel{outline:3px solid var(--ink);outline-offset:-3px}
 footer{background:#107c10;color:#fff;padding:28px 20px}
 footer div{max-width:1100px;margin:auto}
 footer p{font-size:.9rem}
@@ -64,8 +69,10 @@ footer p{font-size:.9rem}
 <div class="t bl"><div class="big">2.58 M</div><p>Vehículos en 2020, contra 275,423 en 1980: 492 por cada mil habitantes (Jiménez Sánchez, 2025).</p></div>
 <div class="t bl"><div class="big">37.29 min</div><p>Por viaje en transporte público, con 1.4 rutas y 83.8 % de pago en efectivo (IMTJ, 2018).</p></div>
 <div class="t bl"><div class="big">60 %</div><p>De los viajes a pie son de mujeres; 62 % de los viajes en auto son de hombres (Álvarez Gutiérrez, 2026).</p></div>
+<div class="t bl"><h3>¿Cuánto tiempo pierdes?</h3><input id="min" type="range" min="5" max="120" value="37" aria-label="Minutos por trayecto"><div class="big" id="calc" style="margin-top:10px"></div><p id="calcs" style="margin:0" aria-live="polite"></p></div>
 <div class="t bl w2"><div class="big">47 % contra 1.2 %</div><p>A escala nacional, 47 % de la inversión va a infraestructura para el auto (lo usa 24 %) y 1.2 % al transporte público (lo usa 39 %) (IMCO, 2019).</p></div>
 </div>
+<div class="t bl cmpbox" style="margin-top:8px"><h3>Una ciudad que se estira (1980 a 2020)</h3><div class="cmp"><span>Mancha urbana: 12,736 ha en 1980</span><i data-w="17.6"></i><span>72,463 ha en 2020</span><i data-w="100"></i></div><div class="cmp"><span>Vehículos: 275,423 en 1980</span><i data-w="10.7"></i><span>2,582,266 en 2020</span><i data-w="100"></i></div></div>
 <p style="margin-top:12px">Mi Macro Periférico, la Línea 3 y MiBici mejoraron corredores, pero no la periferia ni las causas. El PIMUS plantea 793 km de ciclovías (446 nuevos) y banquetas en 132 colonias, pero depende de presupuesto y continuidad (Imeplan, 2024).</p>
 
 <h2 id="objetivos">2. Del problema al objetivo</h2>
@@ -86,7 +93,10 @@ footer p{font-size:.9rem}
 <div class="t pu"><h3>Retos</h3><ul><li>Participan solo quienes tienen tiempo y conexión.</li><li>Captura por grupos organizados.</li><li>Que lo votado no se cumpla.</li><li>Diez municipios con reglas distintas.</li></ul></div>
 </div>
 
+<h3 style="margin-top:20px">Escalera de participación (Arnstein, 1969)</h3>
+<div class="lad"><div style="width:100%">Control ciudadano</div><div class="hi" style="width:90%">Poder delegado · la propuesta</div><div class="hi" style="width:80%">Asociación · la propuesta</div><div style="width:70%">Apaciguamiento</div><div style="width:60%">Consulta</div><div style="width:50%">Información</div><div style="width:42%">Terapia</div><div style="width:36%">Manipulación</div></div>
 <h2 id="gobernanza">4. Gobernanza</h2>
+<p class="lead" style="font-size:1rem;margin:0 0 8px">Toca un mosaico para ver su responsabilidad completa.</p>
 <div class="flow">
 <div class="t te"><h3>Comités y asambleas de colonia</h3><p>Proponen, votan y vigilan.</p></div>
 <div class="ar">propuestas votadas</div>
@@ -96,6 +106,7 @@ footer p{font-size:.9rem}
 <div class="ar">obras y resultados</div>
 <div class="t gy"><h3>Tablero abierto y mapa ciudadano</h3><p>Datos públicos para todos los niveles.</p></div>
 </div>
+<div class="t gy" id="gd" style="margin-top:8px" aria-live="polite"><h3>Responsabilidad</h3><p>Elige un mosaico del esquema.</p></div>
 <div class="t te" style="margin-top:8px"><h3>Reglas</h3><ul><li>Sesiones públicas y datos abiertos por defecto.</li><li>Respuesta escrita a cada propuesta (propuesta: 30 días).</li><li>Conflictos de interés declarados.</li><li>Informe semestral y audiencia pública anual.</li></ul></div>
 
 <h2 id="tecnologia">5. Tecnología</h2>
@@ -133,4 +144,9 @@ const H=[["Corto plazo","1 a 2 años (2027–2028)",["Instalar Mesa, Consejo y O
 function hz(n){document.querySelectorAll("#tabs button").forEach((b,i)=>b.setAttribute("aria-selected",i==n));const h=H[n];$("#hz").innerHTML=`<div class="t cr"><h3>${h[0]}</h3><p>${h[1]}</p><p><b>Acciones</b></p>${ul(h[2])}</div><div class="t cr"><h3>Indicadores</h3><p>Línea base → meta</p>${ul(h[3])}</div><div class="t cr"><h3>Riesgos y supuestos</h3>${ul(h[4])}</div>`}
 $("#tabs").innerHTML=H.map((h,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${h[0]}</button>`).join("");
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>hz(+b.dataset.i));hz(0);
+function calc(){const m=+$("#min").value,h=m*500/60;$("#calc").textContent=Math.round(h)+" h al año";$("#calcs").textContent=m+" min por trayecto, ida y vuelta, 250 días: casi "+Math.round(h/24)+" días completos."}
+$("#min").oninput=calc;calc();
+const D={"Comités y asambleas de colonia":"Se reúnen cada tres meses, proponen obras, votan el presupuesto participativo y vigilan que se cumpla lo votado.","Consejo consultivo":"Reúne sociedad civil, academia, transportistas y desarrolladores. La Mesa responde por escrito sus recomendaciones.","Mesa metropolitana":"Reúne a la Junta de Coordinación Metropolitana, el gobierno estatal, los diez municipios y el Consejo Ciudadano Metropolitano. Aprueba la regla de inversión, el plan anual y los informes.","Observatorio":"Academia y organizaciones civiles. Administran los datos abiertos, miden los indicadores y publican un informe cada seis meses.","Gobierno estatal":"Opera el transporte público, integra rutas y pago, y consigue financiamiento.","Diez municipios":"Ejecutan banquetas, cruces e iluminación, y controlan permisos y uso de suelo.","Sector privado":"Los transportistas se integran a rutas y pago con una transición acordada; los desarrolladores incluyen vivienda asequible y cumplen cargas urbanísticas en corredores.","Tablero abierto y mapa ciudadano":"Datos públicos que alimentan a comités, Observatorio, Mesa y ciudadanía."};
+document.querySelectorAll(".flow .t").forEach(t=>{t.tabIndex=0;const go=()=>{document.querySelectorAll(".flow .t").forEach(x=>x.classList.remove("sel"));t.classList.add("sel");const k=t.querySelector("h3").textContent;$("#gd").innerHTML="<h3>"+k+"</h3><p>"+D[k]+"</p>"};t.onclick=go;t.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();go()}}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%");io.unobserve(e.target)}}));document.querySelectorAll(".cmpbox").forEach(b=>io.observe(b));
 </script></body></html>
